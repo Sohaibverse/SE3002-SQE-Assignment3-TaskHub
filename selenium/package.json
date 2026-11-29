@@ -1,0 +1,12 @@
+{
+  "name": "sqe-taskhub-selenium-tests",
+  "version": "1.0.0",
+  "description": "SE3002 SQE Assignment 3 - Selenium WebDriver JavaScript Automation",
+  "main": "taskhub_selenium_tests.js",
+  "scripts": {
+    "test": "node taskhub_selenium_tests.js"
+  },
+  "dependencies": {
+    "selenium-webdriver": "^4.25.0"
+  }
+}
