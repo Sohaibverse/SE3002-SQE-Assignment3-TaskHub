@@ -1,0 +1,24 @@
+{
+  "config_5_users": {
+    "virtual_users": 5,
+    "loops_per_user": 10,
+    "total_requests": 50,
+    "avg_response_time_ms": 18.71,
+    "min_response_time_ms": 7.74,
+    "max_response_time_ms": 27.93,
+    "p95_response_time_ms": 23.38,
+    "throughput_req_per_sec": 248.56,
+    "error_rate_percent": 0.0
+  },
+  "config_20_users": {
+    "virtual_users": 20,
+    "loops_per_user": 10,
+    "total_requests": 200,
+    "avg_response_time_ms": 73.61,
+    "min_response_time_ms": 8.43,
+    "max_response_time_ms": 87.71,
+    "p95_response_time_ms": 83.69,
+    "throughput_req_per_sec": 245.46,
+    "error_rate_percent": 0.0
+  }
+}

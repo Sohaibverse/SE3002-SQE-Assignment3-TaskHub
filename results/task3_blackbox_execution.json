@@ -1,0 +1,122 @@
+[
+  {
+    "tc_id": "TC-01",
+    "scenario": "TS-01: User Login Authentication",
+    "technique": "Equivalence Partitioning (Valid Class)",
+    "feature": "User Authentication",
+    "input_data": "username='sohaib', password='Password123'",
+    "expected": "HTTP 200 OK; status='LOGGED_IN'",
+    "actual": "HTTP 200; status='LOGGED_IN'",
+    "status": "PASS"
+  },
+  {
+    "tc_id": "TC-02",
+    "scenario": "TS-01: User Login Authentication",
+    "technique": "Equivalence Partitioning (Invalid Class)",
+    "feature": "User Authentication",
+    "input_data": "username='sohaib', password='WrongPassword'",
+    "expected": "HTTP 401 Unauthorized; error='Invalid credentials.'",
+    "actual": "HTTP 401; error='Invalid credentials.'",
+    "status": "PASS"
+  },
+  {
+    "tc_id": "TC-03",
+    "scenario": "TS-02: Task Creation Validation",
+    "technique": "Equivalence Partitioning (Invalid Class)",
+    "feature": "Task CRUD Operations",
+    "input_data": "title='Check Invalid Priority', priority='Critical', due_days=5",
+    "expected": "HTTP 400 Bad Request; error='Priority must be Low, Medium, or High.'",
+    "actual": "HTTP 400; error='Priority must be Low, Medium, or High.'",
+    "status": "PASS"
+  },
+  {
+    "tc_id": "TC-04",
+    "scenario": "TS-02: Task Creation Validation",
+    "technique": "Boundary Value Analysis (Min Boundary = 1)",
+    "feature": "Task CRUD Operations",
+    "input_data": "title='Fix' (3 chars), due_days=1, estimated_hours=1",
+    "expected": "HTTP 201 Created; urgency_score=85",
+    "actual": "HTTP 201; urgency_score=85",
+    "status": "PASS"
+  },
+  {
+    "tc_id": "TC-05",
+    "scenario": "TS-02: Task Creation Validation",
+    "technique": "Boundary Value Analysis (Min - 1 = 0)",
+    "feature": "Task CRUD Operations",
+    "input_data": "title='Boundary Zero Task', due_days=0",
+    "expected": "HTTP 400 Bad Request; error='Due days must be between 1 and 365.'",
+    "actual": "HTTP 400; error='Due days must be between 1 and 365.'",
+    "status": "PASS"
+  },
+  {
+    "tc_id": "TC-06",
+    "scenario": "TS-02: Task Creation Validation",
+    "technique": "Boundary Value Analysis (Max Boundary = 365)",
+    "feature": "Task CRUD Operations",
+    "input_data": "title='Upper Boundary Year Task', priority='High', due_days=365",
+    "expected": "HTTP 201 Created (365 is valid upper boundary)",
+    "actual": "HTTP 400; error='Due days must be less than 365 for High priority tasks.' (Off-by-one boundary defect DEF-01)",
+    "status": "FAIL"
+  },
+  {
+    "tc_id": "TC-07",
+    "scenario": "TS-02: Task Creation Validation",
+    "technique": "Boundary Value Analysis (Max + 1 = 366)",
+    "feature": "Task CRUD Operations",
+    "input_data": "title='Over Max Days Task', due_days=366",
+    "expected": "HTTP 400 Bad Request; error='Due days must be between 1 and 365.'",
+    "actual": "HTTP 400; error='Due days must be between 1 and 365.'",
+    "status": "PASS"
+  },
+  {
+    "tc_id": "TC-08",
+    "scenario": "TS-03: Priority & Deadline Decision Rules",
+    "technique": "Decision Table Testing (Rule R1)",
+    "feature": "Task CRUD & Urgency Engine",
+    "input_data": "priority='High', due_days=2 (<=3 days)",
+    "expected": "HTTP 201 Created; urgency_score=85 (Base 60 + Boost 25)",
+    "actual": "HTTP 201; urgency_score=85",
+    "status": "PASS"
+  },
+  {
+    "tc_id": "TC-09",
+    "scenario": "TS-03: Priority & Deadline Decision Rules",
+    "technique": "Decision Table Testing (Rule R4)",
+    "feature": "Task CRUD & Urgency Engine",
+    "input_data": "priority='Low', due_days=14 (>7 days)",
+    "expected": "HTTP 201 Created; urgency_score=20 (Base 20 + Boost 0)",
+    "actual": "HTTP 201; urgency_score=20",
+    "status": "PASS"
+  },
+  {
+    "tc_id": "TC-10",
+    "scenario": "TS-04: Account Lockout State Machine",
+    "technique": "State Transition Testing",
+    "feature": "User Authentication",
+    "input_data": "3 consecutive invalid logins for 'sohaib' (ACTIVE -> LOCKED)",
+    "expected": "HTTP 403 Forbidden; status='LOCKED'",
+    "actual": "HTTP 403; status='LOCKED'",
+    "status": "PASS"
+  },
+  {
+    "tc_id": "TC-11",
+    "scenario": "TS-05: End-to-End Task Lifecycle & Search",
+    "technique": "Scenario-Based Testing",
+    "feature": "Auth + Task CRUD + Search",
+    "input_data": "Login -> Create 'E2E Scenario Verification' -> Search 'E2E' -> Mark 'Completed'",
+    "expected": "Task found in search (count>=1) and updated status='Completed'",
+    "actual": "Search count=1; Updated status='Completed'",
+    "status": "PASS"
+  },
+  {
+    "tc_id": "TC-12",
+    "scenario": "TS-05: Search Input Sanitization",
+    "technique": "Error Guessing",
+    "feature": "Search & Filter Feature",
+    "input_data": "q='<script>alert(1)</script>'",
+    "expected": "HTTP 400 Bad Request; error='Malicious query payload rejected.'",
+    "actual": "HTTP 400; error='Malicious query payload rejected.'",
+    "status": "PASS"
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "wb_id": "WB-01",
+    "path": "Path 1: 1 -> 2 (Early Return on Invalid Input)",
+    "inputs": "priority='High', due_days=0, estimated_hours=5, subtasks_done=[]",
+    "expected": -1,
+    "actual": -1,
+    "status": "PASS"
+  },
+  {
+    "wb_id": "WB-02",
+    "path": "Path 2: 1 -> 3 -> 4(High) -> 7(due<=3) -> 8 -> 10(No Loop) -> 13 -> 16",
+    "inputs": "priority='High', due_days=2, estimated_hours=5, subtasks_done=[]",
+    "expected": 85,
+    "actual": 85,
+    "status": "PASS"
+  },
+  {
+    "wb_id": "WB-03",
+    "path": "Path 3: 1 -> 3 -> 5(Medium) -> 9(due<=7) -> 10(Loop bonus>0) -> 11 -> 12 -> 13 -> 16",
+    "inputs": "priority='Medium', due_days=5, estimated_hours=4, subtasks_done=[1, 1]",
+    "expected": 40,
+    "actual": 40,
+    "status": "PASS"
+  },
+  {
+    "wb_id": "WB-04",
+    "path": "Path 4: 1 -> 3 -> 6(Low) -> 10(Loop bonus<=0) -> 11(False) -> 13 -> 16",
+    "inputs": "priority='Low', due_days=14, estimated_hours=3, subtasks_done=[0]",
+    "expected": 20,
+    "actual": 20,
+    "status": "PASS"
+  },
+  {
+    "wb_id": "WB-05",
+    "path": "Path 5: 1 -> 3 -> 6(Low) -> 10(Loop 5x bonus>0) -> 13 -> 15(Floor at 0) -> 16",
+    "inputs": "priority='Low', due_days=15, estimated_hours=3, subtasks_done=[1,1,1,1,1]",
+    "expected": 0,
+    "actual": 0,
+    "status": "PASS"
+  }
+]

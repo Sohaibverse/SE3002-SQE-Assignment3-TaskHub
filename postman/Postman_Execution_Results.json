@@ -1,0 +1,87 @@
+[
+  {
+    "name": "1. GET All Tasks (Positive)",
+    "method": "GET",
+    "endpoint": "/api/tasks",
+    "status_code": 200,
+    "response_time_ms": 4.34,
+    "assertions": [
+      {
+        "assertion": "Status code is 200 OK",
+        "result": "PASS"
+      },
+      {
+        "assertion": "jsonData.success === true & tasks array non-empty",
+        "result": "PASS"
+      }
+    ]
+  },
+  {
+    "name": "2. POST Create New Task (Positive)",
+    "method": "POST",
+    "endpoint": "/api/tasks",
+    "status_code": 201,
+    "response_time_ms": 4.45,
+    "assertions": [
+      {
+        "assertion": "Status code is 201 Created",
+        "result": "PASS"
+      },
+      {
+        "assertion": "jsonData.task.urgency_score === 85",
+        "result": "PASS"
+      }
+    ]
+  },
+  {
+    "name": "3. POST Create Invalid Task (Negative Case)",
+    "method": "POST",
+    "endpoint": "/api/tasks",
+    "status_code": 400,
+    "response_time_ms": 3.81,
+    "assertions": [
+      {
+        "assertion": "Status code is 400 Bad Request",
+        "result": "PASS"
+      },
+      {
+        "assertion": "Error message validates Due days boundary",
+        "result": "PASS"
+      }
+    ]
+  },
+  {
+    "name": "4. PUT Update Existing Task Status (Positive)",
+    "method": "PUT",
+    "endpoint": "/api/tasks/1",
+    "status_code": 200,
+    "response_time_ms": 4.36,
+    "assertions": [
+      {
+        "assertion": "Status code is 200 OK",
+        "result": "PASS"
+      },
+      {
+        "assertion": "jsonData.task.status === 'Completed'",
+        "result": "PASS"
+      }
+    ]
+  },
+  {
+    "name": "5. DELETE Task by ID (Positive)",
+    "method": "DELETE",
+    "endpoint": "/api/tasks/3",
+    "status_code": 200,
+    "response_time_ms": 5.31,
+    "assertions": [
+      {
+        "assertion": "Status code is 200 OK",
+        "result": "PASS"
+      },
+      {
+        "assertion": "jsonData.deleted_task.id === 3",
+        "result": "PASS"
+      }
+    ]
+  }
+]
