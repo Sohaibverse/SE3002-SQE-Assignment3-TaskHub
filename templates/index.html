@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskHub — SQE Student Task & Assignment Manager</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #2563eb;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+      --error-bg: #fee2e2;
+      --error-text: #991b1b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 40px; }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: white;
+      padding: 18px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    header h1 { font-size: 1.35rem; font-weight: 700; }
+    header .subtitle { font-size: 0.85rem; opacity: 0.85; margin-top: 2px; }
+    .badge-user {
+      background: rgba(255,255,255,0.18);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .badge-user a { color: #fde047; text-decoration: none; font-weight: 600; }
+    .container { max-width: 1180px; margin: 24px auto; padding: 0 20px; }
+    .alert {
+      padding: 12px 18px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .alert-success { background: var(--success-bg); color: var(--success-text); border: 1px solid #86efac; }
+    .alert-error { background: var(--error-bg); color: var(--error-text); border: 1px solid #fca5a5; }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+    .stat-card .label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat-card .value { font-size: 1.75rem; font-weight: 700; color: var(--primary); margin-top: 4px; }
+    .grid-main {
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 22px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+    .card h2 {
+      font-size: 1.05rem;
+      color: var(--primary);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.82rem; font-weight: 600; color: #334155; margin-bottom: 4px; }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 8px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 9px 16px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn-primary { background: var(--primary-light); color: white; width: 100%; }
+    .btn-secondary { background: #475569; color: white; width: 100%; }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; width: auto; }
+    .btn-success { background: #16a34a; color: white; }
+    .btn-danger { background: #dc2626; color: white; }
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+    .filter-bar input, .filter-bar select {
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.88rem;
+    }
+    .filter-bar input { flex: 1; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border); }
+    th { background: #f1f5f9; color: #334155; font-weight: 600; }
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+    .pill-High { background: #fee2e2; color: #991b1b; }
+    .pill-Medium { background: #fef3c7; color: #92400e; }
+    .pill-Low { background: #e0f2fe; color: #075985; }
+    .pill-Completed { background: #dcfce7; color: #166534; }
+    .pill-Pending, .pill-In { background: #f1f5f9; color: #334155; }
+    .actions { display: flex; gap: 6px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>TaskHub — SQE Student Task & Assignment Manager</h1>
+      <div class="subtitle">SE3002 Software Quality Engineering | Flask Web Application + REST API</div>
+    </div>
+    <div class="badge-user" id="auth-status-banner">
+      {% if user %}
+        <span>Logged in as: <strong id="logged-in-user">{{ user }}</strong></span>
+        <a href="/logout" id="logout-link">Logout</a>
+      {% else %}
+        <span id="guest-status">Guest Mode (Not Logged In)</span>
+      {% endif %}
+    </div>
+  </header>
+
+  <div class="container">
+    {% if message %}
+      <div class="alert alert-success" id="alert-message">{{ message }}</div>
+    {% endif %}
+    {% if error %}
+      <div class="alert alert-error" id="alert-error">{{ error }}</div>
+    {% endif %}
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="label">Total Active Tasks</div>
+        <div class="value" id="stat-total">{{ total_tasks }}</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Completed Tasks</div>
+        <div class="value" id="stat-completed">{{ completed_tasks }}</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">High Priority Tasks</div>
+        <div class="value" id="stat-high">{{ high_priority_tasks }}</div>
+      </div>
+    </div>
+
+    <div class="grid-main">
+      <div>
+        <!-- Feature 1: User Login & Registration -->
+        <div class="card">
+          <h2>1. User Authentication (Login)</h2>
+          <form action="/login" method="POST" id="login-form">
+            <div class="form-group">
+              <label for="login-username">Username</label>
+              <input type="text" id="login-username" name="username" placeholder="e.g. sohaib" />
+            </div>
+            <div class="form-group">
+              <label for="login-password">Password</label>
+              <input type="password" id="login-password" name="password" placeholder="e.g. Password123" />
+            </div>
+            <button type="submit" class="btn btn-primary" id="login-submit">Sign In</button>
+          </form>
+        </div>
+
+        <!-- Feature 2: Task Creation (CRUD) -->
+        <div class="card">
+          <h2>2. Create New Task (CRUD)</h2>
+          <form action="/tasks/create" method="POST" id="create-task-form">
+            <div class="form-group">
+              <label for="task-title">Task Title (3–50 chars)</label>
+              <input type="text" id="task-title" name="title" placeholder="Enter task title..." />
+            </div>
+            <div class="form-group">
+              <label for="task-category">Course / Category</label>
+              <input type="text" id="task-category" name="category" value="SQE" />
+            </div>
+            <div class="form-group">
+              <label for="task-priority">Priority Level</label>
+              <select id="task-priority" name="priority">
+                <option value="High">High</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Low">Low</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="task-due-days">Due Days (1–365)</label>
+              <input type="number" id="task-due-days" name="due_days" value="5" />
+            </div>
+            <div class="form-group">
+              <label for="task-hours">Estimated Hours (1–100)</label>
+              <input type="number" id="task-hours" name="estimated_hours" value="3" />
+            </div>
+            <button type="submit" class="btn btn-primary" id="create-task-submit">Add Task</button>
+          </form>
+        </div>
+      </div>
+
+      <div>
+        <!-- Feature 3: Search, Filter & Task Management Table -->
+        <div class="card">
+          <h2>3. Search, Filter & Manage Tasks</h2>
+          <form action="/" method="GET" class="filter-bar" id="search-form">
+            <input type="text" id="search-query" name="q" value="{{ q }}" placeholder="Search by title or category..." />
+            <select id="filter-priority" name="priority">
+              <option value="">All Priorities</option>
+              <option value="High" {% if priority_filter == 'High' %}selected{% endif %}>High</option>
+              <option value="Medium" {% if priority_filter == 'Medium' %}selected{% endif %}>Medium</option>
+              <option value="Low" {% if priority_filter == 'Low' %}selected{% endif %}>Low</option>
+            </select>
+            <select id="filter-status" name="status">
+              <option value="">All Statuses</option>
+              <option value="Pending" {% if status_filter == 'Pending' %}selected{% endif %}>Pending</option>
+              <option value="In Progress" {% if status_filter == 'In Progress' %}selected{% endif %}>In Progress</option>
+              <option value="Completed" {% if status_filter == 'Completed' %}selected{% endif %}>Completed</option>
+            </select>
+            <button type="submit" class="btn btn-secondary btn-sm" id="search-submit">Search</button>
+          </form>
+
+          <table id="tasks-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Priority</th>
+                <th>Due (Days)</th>
+                <th>Urgency Score</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for t in tasks %}
+              <tr class="task-row" data-task-id="{{ t.id }}">
+                <td>#{{ t.id }}</td>
+                <td class="task-title-cell"><strong>{{ t.title }}</strong></td>
+                <td>{{ t.category }}</td>
+                <td><span class="pill pill-{{ t.priority }}">{{ t.priority }}</span></td>
+                <td>{{ t.due_days }}d ({{ t.estimated_hours }}h)</td>
+                <td><strong>{{ t.urgency_score }}/100</strong></td>
+                <td><span class="pill pill-{{ t.status.split(' ')[0] }}">{{ t.status }}</span></td>
+                <td class="actions">
+                  <form action="/tasks/{{ t.id }}/toggle" method="POST" style="display:inline;">
+                    <button type="submit" class="btn btn-success btn-sm toggle-btn">✓</button>
+                  </form>
+                  <form action="/tasks/{{ t.id }}/delete" method="POST" style="display:inline;">
+                    <button type="submit" class="btn btn-danger btn-sm delete-btn">✕</button>
+                  </form>
+                </td>
+              </tr>
+              {% else %}
+              <tr>
+                <td colspan="8" id="no-tasks-msg" style="text-align:center; color: var(--muted); padding: 24px;">
+                  No matching tasks found.
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
